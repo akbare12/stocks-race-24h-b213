@@ -47,8 +47,9 @@ await runBars({
     const reserve = RESERVE_USD * unit;
     const minNotional = BigInt(state.hello.fees.min_notional_quote_units);
     const orders: OrderInput[] = [];
+    const isExit = bar >= EXIT_BAR;
 
-    if (bar >= EXIT_BAR) {
+    if (isExit) {
       for (const [symbol, pos] of state.positions) {
         if (pos.qty > 0n) {
           orders.push({
